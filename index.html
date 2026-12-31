@@ -228,7 +228,7 @@
       font-size:clamp(38px, 5vw, 54px);
       letter-spacing:-.035em;
     }
-    .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:22px; }
     .product {
       border:1px solid var(--line);
       background:white;
@@ -467,7 +467,8 @@
     const products = [
       { id: 1, name: "Blue Horizon", priceInr: 240, kitesPerPack: 20, photo: "images/blue-horizon.svg", icon: "◆" },
       { id: 2, name: "Rainbow Blue", priceInr: 240, kitesPerPack: 20, photo: "images/rainbow-blue.svg", icon: "◆" },
-      { id: 3, name: "Delta", priceInr: 240, kitesPerPack: 20, photo: "images/delta.svg", icon: "▲" }
+      { id: 3, name: "Delta", priceInr: 240, kitesPerPack: 20, photo: "images/delta.svg", icon: "▲" },
+      { id: 4, name: "Indian Kite", priceInr: 240, kitesPerPack: 20, photo: "images/indian-kite.svg", icon: "◆" }
     ];
 
     const cartStorageKey = "skyKingCartInrPacksV1";
