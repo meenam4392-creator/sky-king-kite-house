@@ -96,6 +96,21 @@
       padding: 0 16px;
       font-weight: 900;
     }
+    .whatsapp-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 4px;
+      background: #188c54;
+      color: white;
+      min-height: 42px;
+      padding: 0 14px;
+      font-weight: 900;
+      text-align: center;
+      text-decoration: none;
+    }
+    .whatsapp-button:hover { background: #126f42; }
     .menu-button { display: none; border: 0; background: none; color: var(--navy); font-size: 26px; }
 
     .hero {
@@ -255,8 +270,9 @@
     }
     .product-info { padding:20px; }
     .product-info h3 { margin:0 0 7px; font-family:Georgia,serif; font-size:21px; color:var(--navy); }
-    .meta { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .meta { display:flex; flex-direction:column; align-items:stretch; gap:12px; }
     .price { font-size:16px; font-weight:900; }
+    .product-actions { display:grid; grid-template-columns:1fr; gap:8px; }
     .add-button {
       border:1px solid var(--navy); background:white; color:var(--navy);
       border-radius:3px; min-height:40px; padding:0 14px; font-weight:900;
@@ -320,24 +336,14 @@
     .qty button { width:26px;height:26px;border:1px solid var(--line);border-radius:50%;background:white; }
     .cart-footer { border-top:1px solid var(--line);padding:18px 22px; }
     .total { display:flex;justify-content:space-between;margin-bottom:14px;font-weight:900;font-size:18px; }
-    .checkout { width:100%; }
-    .checkout:disabled { opacity:.45;cursor:not-allowed;box-shadow:none; }
+    .cart-order { width:100%; }
+    .cart-order:disabled { opacity:.45;cursor:not-allowed; }
     .toast {
       position:fixed;z-index:90;left:50%;bottom:24px;transform:translate(-50%,30px);
       background:var(--navy);color:white;border-radius:999px;padding:12px 18px;
       opacity:0;visibility:hidden;transition:.25s;font-weight:800;font-size:13px;
     }
     .toast.show { opacity:1;visibility:visible;transform:translate(-50%,0); }
-
-    .modal { position:fixed;z-index:80;inset:0;display:grid;place-items:center;padding:20px;background:rgba(15,45,56,.55);opacity:0;visibility:hidden; }
-    .modal.open { opacity:1;visibility:visible; }
-    .checkout-card { width:min(520px,100%);max-height:90vh;overflow:auto;background:white;border-radius:6px;padding:24px; }
-    .checkout-card h2 { margin:0 0 18px;color:var(--navy);font-family:Georgia,serif; }
-    .checkout-grid { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
-    .checkout-grid input { width:100%;border:1px solid var(--line);border-radius:3px;padding:13px; }
-    .full { grid-column:1/-1; }
-    .checkout-actions { display:flex;justify-content:flex-end;gap:10px;margin-top:16px; }
-    .secondary { border:1px solid var(--line);background:white;color:var(--ink);border-radius:3px;min-height:48px;padding:0 18px;font-weight:800; }
 
     @media (max-width: 900px) {
       .hero { grid-template-columns:1fr 42%; }
@@ -375,8 +381,6 @@
       .story h2,.visit h2 { font-size:40px; }
       .visit { grid-template-columns:1fr;padding:64px 20px;gap:44px; }
       .footer-inner { flex-direction:column;text-align:center; }
-      .checkout-grid { grid-template-columns:1fr; }
-      .full { grid-column:auto; }
     }
   </style>
 </head>
@@ -393,6 +397,7 @@
         <a href="#shop">Shop</a>
         <a href="#story">Our story</a>
         <a href="#visit">Visit</a>
+        <button class="whatsapp-button" id="headerWhatsApp">Order on WhatsApp</button>
         <button class="cart-button" id="cartButton">Cart · <span id="cartCount">0</span></button>
       </nav>
     </div>
@@ -436,7 +441,7 @@
         <h2>Find our kite house</h2>
         <div class="contact-row"><strong>Address</strong><span>18 Ocean Avenue<br>Seabrook, CA 93003</span></div>
         <div class="contact-row"><strong>Hours</strong><span>Wed–Sun · 10am–6pm</span></div>
-        <div class="contact-row"><strong>Phone</strong><span>(805) 555-KITE</span></div>
+        <div class="contact-row"><strong>Phone</strong><span>+91 76657 25363</span></div>
       </div>
       <form class="message-form" id="messageForm">
         <span class="eyebrow">Send a message</span>
@@ -461,31 +466,13 @@
     <div class="cart-items" id="cartItems"></div>
     <div class="cart-footer">
       <div class="total"><span>Total</span><span id="cartTotal">$0.00</span></div>
-      <button class="primary checkout" id="checkoutButton" disabled>Checkout</button>
+      <button class="whatsapp-button cart-order" id="cartWhatsApp" disabled>Order on WhatsApp</button>
     </div>
   </aside>
   <div class="toast" id="toast"></div>
 
-  <div class="modal" id="checkoutModal">
-    <div class="checkout-card">
-      <h2>Secure checkout</h2>
-      <form id="checkoutForm">
-        <div class="checkout-grid">
-          <input class="full" name="name" placeholder="Full name" required>
-          <input class="full" name="email" type="email" placeholder="Email address" required>
-          <input class="full" name="address" placeholder="Shipping address" required>
-          <input name="city" placeholder="City" required>
-          <input name="zip" placeholder="ZIP code" required>
-        </div>
-        <div class="checkout-actions">
-          <button type="button" class="secondary" id="cancelCheckout">Cancel</button>
-          <button type="submit" class="primary">Place order</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <script>
+    const whatsappNumber = "917665725363";
     const products = [
       { id: 1, name: "Sunrise Diamond", price: 38, color: "orange", icon: "◆", badge: "Bestseller" },
       { id: 2, name: "Blue Horizon", price: 42, color: "blue", icon: "◆", badge: "Easy fly" },
@@ -502,9 +489,30 @@
     const cartItems = document.getElementById("cartItems");
     const cartCount = document.getElementById("cartCount");
     const cartTotal = document.getElementById("cartTotal");
-    const checkoutButton = document.getElementById("checkoutButton");
+    const cartWhatsApp = document.getElementById("cartWhatsApp");
 
     function money(value) { return "$" + value.toFixed(2); }
+    function sendWhatsApp(message) {
+      const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+    function orderProductOnWhatsApp(id) {
+      const product = products.find(entry => entry.id === id);
+      if (!product) return;
+      sendWhatsApp(`Hi Sky King Kite House! I'd like to order:\n${product.name} — Qty 1 — ${money(product.price)}\nPlease confirm availability and delivery details.`);
+    }
+    function orderCartOnWhatsApp() {
+      if (!cart.length) return;
+      const lines = cart.map(item => {
+        const product = products.find(entry => entry.id === item.id);
+        return `${product.name} — Qty ${item.quantity} — ${money(product.price * item.quantity)}`;
+      });
+      const total = cart.reduce((sum, item) => {
+        const product = products.find(entry => entry.id === item.id);
+        return sum + product.price * item.quantity;
+      }, 0);
+      sendWhatsApp(`Hi Sky King Kite House! I'd like to order:\n${lines.join("\n")}\nTotal: ${money(total)}\nPlease confirm availability and delivery details.`);
+    }
     function renderProducts() {
       productGrid.innerHTML = products.map(product => `
         <article class="product">
@@ -516,7 +524,10 @@
             <h3>${product.name}</h3>
             <div class="meta">
               <span class="price">${money(product.price)}</span>
-              <button class="add-button" onclick="addToCart(${product.id})">Add to cart</button>
+              <div class="product-actions">
+                <button class="add-button" onclick="addToCart(${product.id})">Add to cart</button>
+                <button class="whatsapp-button" onclick="orderProductOnWhatsApp(${product.id})">Order on WhatsApp</button>
+              </div>
             </div>
           </div>
         </article>
@@ -546,7 +557,7 @@
         return sum + product.price * item.quantity;
       }, 0);
       cartTotal.textContent = money(total);
-      checkoutButton.disabled = cart.length === 0;
+      cartWhatsApp.disabled = cart.length === 0;
       if (!cart.length) {
         cartItems.innerHTML = '<div class="empty-cart">Your cart is ready for a kite.</div>';
         return;
@@ -574,6 +585,10 @@
     }
 
     document.getElementById("cartButton").addEventListener("click", openCart);
+    document.getElementById("headerWhatsApp").addEventListener("click", () => {
+      sendWhatsApp("Hi Sky King Kite House! I'd like to ask about placing a kite order.");
+    });
+    cartWhatsApp.addEventListener("click", orderCartOnWhatsApp);
     document.getElementById("closeCart").addEventListener("click", closeCart);
     overlay.addEventListener("click", closeCart);
     document.getElementById("menuButton").addEventListener("click", event => {
@@ -586,20 +601,6 @@
       document.getElementById("mainNav").classList.remove("open");
       document.getElementById("menuButton").textContent = "☰";
     }));
-    document.getElementById("checkoutButton").addEventListener("click", () => {
-      closeCart();
-      document.getElementById("checkoutModal").classList.add("open");
-    });
-    document.getElementById("cancelCheckout").addEventListener("click", () => document.getElementById("checkoutModal").classList.remove("open"));
-    document.getElementById("checkoutForm").addEventListener("submit", event => {
-      event.preventDefault();
-      document.getElementById("checkoutModal").classList.remove("open");
-      cart = [];
-      saveCart();
-      renderCart();
-      showToast("Order placed — thank you!");
-      event.target.reset();
-    });
     document.getElementById("messageForm").addEventListener("submit", event => {
       event.preventDefault();
       showToast("Message sent — we'll be in touch!");
