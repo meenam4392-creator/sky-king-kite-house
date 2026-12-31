@@ -246,22 +246,12 @@
     }
     .product:nth-child(2) .product-image { background:#fff4d8; }
     .product:nth-child(3) .product-image { background:#fce9e3; }
-    .product:nth-child(4) .product-image { background:#dceef1; }
-    .product:nth-child(5) .product-image { background:#f1eed7; }
-    .product:nth-child(6) .product-image { background:#efe8f5; }
-    .mini-kite {
-      width:145px; height:145px;
-      transform:rotate(45deg);
-      background:linear-gradient(135deg, var(--orange) 0 49.5%, #f8c44f 49.5%);
-      clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
-      filter:drop-shadow(10px 12px 8px rgba(23,63,76,.12));
+    .product-photo {
+      display:block;
+      width:100%;
+      height:100%;
+      object-fit:cover;
     }
-    .mini-kite::after { content:""; position:absolute; inset:0; background:linear-gradient(45deg, transparent 49.5%,white 49.5% 50.5%,transparent 50.5%),linear-gradient(-45deg,transparent 49.5%,white 49.5% 50.5%,transparent 50.5%); }
-    .blue { background:linear-gradient(135deg,#3d87a2 0 49.5%,#f2bd4c 49.5%) }
-    .rainbow { background:linear-gradient(135deg,#ee7651 0 25%,#f5c94e 25% 50%,#68b5b2 50% 75%,#6c78ae 75%) }
-    .yellow { background:linear-gradient(135deg,#f6c84b 0 49.5%,#fff5b8 49.5%) }
-    .green { background:linear-gradient(135deg,#61a687 0 49.5%,#f4d96a 49.5%) }
-    .pink { background:linear-gradient(135deg,#df7897 0 49.5%,#f7df86 49.5%) }
     .badge {
       position:absolute; top:14px; left:14px;
       background:white; color:var(--navy);
@@ -475,9 +465,9 @@
     const whatsappNumber = "917665725363";
     // Edit this catalog to change product names, pack prices, or kites per pack.
     const products = [
-      { id: 1, name: "Blue Horizon", priceInr: 240, kitesPerPack: 20, color: "blue", icon: "◆" },
-      { id: 2, name: "Rainbow Blue", priceInr: 240, kitesPerPack: 20, color: "rainbow", icon: "◆" },
-      { id: 3, name: "Delta", priceInr: 240, kitesPerPack: 20, color: "orange", icon: "▲" }
+      { id: 1, name: "Blue Horizon", priceInr: 240, kitesPerPack: 20, photo: "images/blue-horizon.svg", icon: "◆" },
+      { id: 2, name: "Rainbow Blue", priceInr: 240, kitesPerPack: 20, photo: "images/rainbow-blue.svg", icon: "◆" },
+      { id: 3, name: "Delta", priceInr: 240, kitesPerPack: 20, photo: "images/delta.svg", icon: "▲" }
     ];
 
     const cartStorageKey = "skyKingCartInrPacksV1";
@@ -524,7 +514,7 @@
       productGrid.innerHTML = products.map(product => `
         <article class="product">
           <div class="product-image">
-            <div class="mini-kite ${product.color}"></div>
+            <img class="product-photo" src="${product.photo}" alt="${product.name} four-corner Indian paper kite">
           </div>
           <div class="product-info">
             <h3>${product.name}</h3>
